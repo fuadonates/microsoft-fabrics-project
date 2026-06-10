@@ -21,7 +21,11 @@ def _load_env_file(path: Path = ENV_FILE) -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, _, value = line.partition("=")
-        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+        value = value.strip().strip('"').strip("'")
+        if not value:
+            # Omitir claves vacías: exportarlas rompe EnvironmentCredential de Azure.
+            continue
+        os.environ.setdefault(key.strip(), value)
 
 
 @dataclass(frozen=True)
