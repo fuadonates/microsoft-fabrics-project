@@ -1,0 +1,18 @@
+[project]
+name = "fabrics-renewable-energy"
+version = "0.1.0"
+description = "Proyecto de energía renovable sobre Microsoft Fabric / OneLake"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "azure-identity>=1.25.3",
+    "azure-storage-file-datalake>=12.25.0",
+    "ms-fabric-cli>=1.6.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fabrics_renewable_energy"]
